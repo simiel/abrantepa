@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ABRANTÉPA (`abrantepa.com`)
 
-## Getting Started
+**Living Wallpapers, 4K/60fps Stock Footage & Curated Moments by Simiel Adjei.**
 
-First, run the development server:
+Built with **Next.js App Router + TypeScript**, designed around a sunlit, earth-toned palette (warm ivory, linen, forest green, burnished gold, and coastal blue) to showcase and productize aerial captures from the **DJI Mini 5 Pro** and cinema captures from the **Pocket 4P**.
+
+## Features
+
+- **Flagship Sunlit Landing Page (`/`)**: Continuous hero filmstrip mixing stills & animated 4K motion previews, curated chapters, 4K/60fps Motion Screening Room, Manifesto, Dual-Mode Interactive Comparison Slider (D-Log M vs. Master Grade + Sky vs. Ground), 3-Surface Live Previewer (Framed Wall Print with wall color swatches + MacBook + iPhone), 3-tier access, and a "3 Free 4K Moments" welcome gift.
+- **Full Vault Explorer (`/vault`)**: Live search across titles, tags, cameras, and formats with instant filtering.
+- **Dedicated Chapter Pages (`/collections/[slug]`)**: Statically pre-rendered editorial volumes (*Sun & Salt*, *Above the Canopy*, *First Light & Mist*, *Living Motion Reels*).
+- **Personal Saved Moments Drawer**: Visitors can heart/save stills & clips across pages (persisted in `localStorage`) to curate their own shortlist.
+- **Native 4K Video Ready**: Add real `.mp4` / `.webm` clips to `public/media/` and set `videoUrl` in `src/data/catalog.ts`—both the Motion Screening Room and Lightbox automatically switch to native HTML5 `<video>` playback.
+- **Ready-to-Wire API Routes**:
+  - `POST /api/checkout` — Redirects buyers to Stripe Payment Links / Lemon Squeezy via `.env.local`
+  - `POST /api/gift` — Captures emails for the 3 complimentary 4K moments
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding Your Real Photos & Videos (e.g. from Google Photos)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Place web-optimized `.jpg` stills and `.mp4` motion clips inside `public/media/`.
+2. Add or update entries in `src/data/catalog.ts` (`VOLUMES` and `ARCHIVE_ITEMS`).
+3. Run `npm run build` to verify static generation and TypeScript types.
 
-## Learn More
+## Deployment (`abrantepa.com`)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy directly from GitHub to **Firebase App Hosting** or **Vercel**, add your environment variables from `.env.example`, and connect your custom domain `abrantepa.com`.
